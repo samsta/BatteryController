@@ -116,7 +116,7 @@ void LeafPack::heartbeatCallback()
 
          // see if a reboot has been triggered manually
          if ((m_monitor.getTriggerBatReboot()) &&
-            (m_reboot_wait_count > REBOOT_WAIT_PERIODS) &&
+            // (m_reboot_wait_count > REBOOT_WAIT_PERIODS) &&
             (m_monitor.getPackStatus() == monitor::Monitor::NORMAL_OPERATION))
          {
             std::ostringstream sss;
@@ -133,7 +133,7 @@ void LeafPack::heartbeatCallback()
          }
 
          // finish the reboot process
-         else if (m_reboot_in_process && (m_reboot_wait_count > REBOOT_POWERDOWN_PERIODS))
+         else if (m_reboot_in_process) // && (m_reboot_wait_count > REBOOT_POWERDOWN_PERIODS))
          {
             m_reboot_in_process = false;
             std::ostringstream ss;
@@ -142,9 +142,6 @@ void LeafPack::heartbeatCallback()
             if (m_log) m_log->alarm(ss, __FILENAME__, __LINE__);
             // power on the pack(s)
             m_power_relay.setState(contactor::Nissan::TeensyRelay::DE_ENERGIZED);
-         }
-         else
-         {
             m_failsafe_count = 0;
             m_monitor.setFailsafeCount(m_failsafe_count);
          }
