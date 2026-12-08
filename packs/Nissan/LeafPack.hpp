@@ -54,8 +54,8 @@ private:
    void heartbeatCallback();
    const uint PACK_CALLBACK_PERIOD_ms = 1000;
    const uint PACK_SILENT_TIMEOUT_PERIODS = 60 * 1000 / PACK_CALLBACK_PERIOD_ms;
-   // the number of periods to keep the battery powered off (10 seconds)
-   const uint REBOOT_POWERDOWN_PERIODS = 10 * 1000 / PACK_CALLBACK_PERIOD_ms; 
+   // the number of periods to keep the battery powered off (30 seconds)
+   const uint REBOOT_POWERDOWN_PERIODS = 30 * 1000 / PACK_CALLBACK_PERIOD_ms; 
    unsigned m_reboot_wait_count;
    // the number of periods to wait before allow another reboot (10 minutes (10*60))
    const uint REBOOT_WAIT_PERIODS = 10 * 60 * 1000 / PACK_CALLBACK_PERIOD_ms; 

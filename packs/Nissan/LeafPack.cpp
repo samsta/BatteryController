@@ -85,7 +85,8 @@ void LeafPack::heartbeatCallback()
          // reboot is the only way to reset failsafe status
          // possible future issue https://github.com/samsta/BatteryController/issues/17
          m_reboot_wait_count++;
-         if ((m_monitor.getFailsafeStatus() & 0b100) &&
+         //AUTO REBOOT IS DISABLED BY THE false BELOW
+         if (false && (m_monitor.getFailsafeStatus() & 0b100) &&
             (m_reboot_wait_count > REBOOT_WAIT_PERIODS) &&
             (m_monitor.getPackStatus() == monitor::Monitor::NORMAL_OPERATION))
          {
@@ -116,7 +117,7 @@ void LeafPack::heartbeatCallback()
 
          // see if a reboot has been triggered manually
          if ((m_monitor.getTriggerBatReboot()) &&
-            // (m_reboot_wait_count > REBOOT_WAIT_PERIODS) &&
+            (m_reboot_wait_count > REBOOT_WAIT_PERIODS) &&
             (m_monitor.getPackStatus() == monitor::Monitor::NORMAL_OPERATION))
          {
             std::ostringstream sss;
@@ -133,7 +134,7 @@ void LeafPack::heartbeatCallback()
          }
 
          // finish the reboot process
-         else if (m_reboot_in_process) // && (m_reboot_wait_count > REBOOT_POWERDOWN_PERIODS))
+         else if (m_reboot_in_process && (m_reboot_wait_count > REBOOT_POWERDOWN_PERIODS))
          {
             m_reboot_in_process = false;
             std::ostringstream ss;
